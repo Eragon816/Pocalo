@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pocalo — Handcrafted Iced Drinks &amp; Smoothies</title>
+    <meta
+      name="description"
+      content="Explore seven vibrant flavor worlds, customize every cup to your taste, and order fresh handcrafted iced lattes and smoothies at Pocalo."
+    />
+    <meta property="og:title" content="Pocalo — Handcrafted Iced Drinks &amp; Smoothies" />
+    <meta
+      property="og:description"
+      content="Explore seven vibrant flavor worlds, customize every cup to your taste, and order fresh handcrafted iced lattes and smoothies at Pocalo."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- Fixed Navbar -->
+      <header id="navbar" class="navbar">
+        <div class="container navbar-inner">
+          <a href="#menu" class="brand-wordmark">Pocalo</a>
+
+          <nav aria-label="Primary navigation" class="nav-links">
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#flavors" class="nav-link">Flavors</a>
+            <a href="#salads" class="nav-link">Salads</a>
+            <a href="#story" class="nav-link">Story</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button
+              type="button"
+              id="open-bag-btn"
+              class="bag-btn"
+              aria-label="Open shopping bag, 0 items"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span>Bag</span>
+              <span id="cart-count" data-testid="cart-count" class="bag-count tabular-nums">0</span>
+            </button>
+
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              class="mobile-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+            >
+              <svg id="mobile-menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav id="mobile-nav" aria-label="Mobile navigation" class="mobile-nav hidden">
+          <div class="mobile-nav-list">
+            <a href="#menu" class="mobile-nav-link">Menu</a>
+            <a href="#flavors" class="mobile-nav-link">Flavors</a>
+            <a href="#salads" class="mobile-nav-link">Salads</a>
+            <a href="#story" class="mobile-nav-link">Story</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- Hero Customizer Stage -->
+        <section
+          id="menu"
+          class="hero"
+          aria-label="Signature drinks customizer"
+          data-swap-stage="idle"
+        >
+          <div id="hero-bg-stack"></div>
+          <div id="hero-aura" class="hero-aura" aria-hidden="true"></div>
+
+          <div class="container hero-grid">
+            <!-- Left Editorial Details -->
+            <div class="hero-copy-col">
+              <div id="hero-copy-stack" class="overlap-grid"></div>
+              <div id="hero-notes-stack" class="notes-stage"></div>
+
+              <div class="hero-price-row">
+                <div>
+                  <span class="hero-price-label">Current cup</span>
+                  <span id="hero-price" data-testid="hero-price" class="hero-price-value tabular-nums">$7.50</span>
+                </div>
+                <div class="hero-price-meta">
+                  <div id="hero-prep" class="tabular-nums">4 min prep</div>
+                  <div>Swipe cup to switch</div>
+                </div>
+              </div>
+
+              <div class="hero-arrows">
+                <button type="button" id="hero-prev-btn" class="circle-arrow-btn" aria-label="Previous flavor">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" id="hero-next-btn" class="circle-arrow-btn" aria-label="Next flavor">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <span class="hero-arrows-hint">Explore next flavor</span>
+              </div>
+            </div>
+
+            <!-- Center Anchored Drink Stage -->
+            <div
+              id="drink-swipe-region"
+              class="hero-stage-col"
+              role="region"
+              aria-label="Matcha Breeze preview. Swipe or use arrow keys to change flavor."
+            >
+              <div class="drink-stage-box">
+                <div id="particles-out" class="particles-layer" aria-hidden="true"></div>
+                <div id="particles-in" class="particles-layer" aria-hidden="true"></div>
+                <div id="particles-idle" class="particles-layer" aria-hidden="true"></div>
+                <div id="rattle-wrap" class="rattle-wrap"></div>
+              </div>
+            </div>
+
+            <!-- Right Customizer Panel -->
+            <div class="hero-customizer-col">
+              <aside class="customizer-card" aria-label="Customize your drink">
+                <div class="customizer-header">
+                  <h2 class="customizer-title">Craft Your Cup</h2>
+                  <button type="button" id="reset-custom-btn" class="reset-btn hidden">Reset</button>
+                </div>
+
+                <div class="customizer-body">
+                  <fieldset>
+                    <legend class="field-label">Size</legend>
+                    <div id="size-options" class="seg-grid-3"></div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend class="field-label">Ice</legend>
+                    <div id="ice-options" class="seg-grid-4"></div>
+                  </fieldset>
+
+                  <div>
+                    <div class="sweetness-header">
+                      <label for="sweetness-slider" class="sweetness-label">Sweetness</label>
+                      <span id="sweetness-value" class="sweetness-val tabular-nums">75%</span>
+                    </div>
+                    <input
+                      id="sweetness-slider"
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="25"
+                      value="75"
+                      aria-label="Sweetness percentage"
+                      class="sweetness-slider"
+                    />
+                    <div class="sweetness-ticks tabular-nums">
+                      <span>0%</span>
+                      <span>50%</span>
+                      <span>100%</span>
+                    </div>
+                  </div>
+
+                  <fieldset>
+                    <legend class="field-label">Milk Base</legend>
+                    <div id="milk-options" class="milk-grid"></div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend class="field-label">Add-ons</legend>
+                    <div id="topping-options" class="toppings-list"></div>
+                  </fieldset>
+                </div>
+
+                <div class="purchase-bar">
+                  <div>
+                    <div id="panel-price" class="panel-price tabular-nums">$7.50</div>
+                    <div id="panel-calories" class="panel-calories tabular-nums">165 kcal</div>
+                  </div>
+                  <button type="button" id="add-to-bag-btn" class="add-to-bag-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" />
+                    </svg>
+                    <span>Add to Bag</span>
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Bottom Flavor Selector Dock -->
+          <div class="container hero-dock">
+            <div id="dock-caption" class="dock-caption tabular-nums">01 / 07 · Matcha Breeze</div>
+
+            <div class="dock-tablist" role="tablist" aria-label="Choose a flavor">
+              <button type="button" id="dock-prev-btn" class="dock-arrow-btn" aria-label="Switch to previous flavor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <div id="flavor-tabs" style="display:flex;align-items:center;gap:inherit;"></div>
+              <button type="button" id="dock-next-btn" class="dock-arrow-btn" aria-label="Switch to next flavor">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <a href="#flavors" class="dock-link">See all seven worlds</a>
+          </div>
+        </section>
+
+        <!-- Seven Flavor Worlds Showcase -->
+        <section id="flavors" class="showcase" aria-labelledby="flavors-heading">
+          <div class="container">
+            <div class="showcase-header">
+              <h2 id="flavors-heading" class="showcase-title">
+                Seven worlds of color, one is your favorite.
+              </h2>
+              <p class="showcase-sub">
+                Select any cup to step into its flavor world and tailor ice, milk, sweetness, and toppings.
+              </p>
+            </div>
+            <div id="showcase-grid" class="showcase-grid"></div>
+          </div>
+        </section>
+
+        <!-- Fresh Salads Stage (Mirrors Signature Drinks Hero) -->
+        <section
+          id="salads"
+          class="hero salads-hero"
+          aria-label="Signature salads customizer"
+          data-salad-stage="idle"
+        >
+          <div id="salads-bg-stack"></div>
+          <div id="salads-aura" class="hero-aura" aria-hidden="true"></div>
+
+          <div class="container hero-grid">
+            <!-- Left Salad Editorial Copy -->
+            <div class="hero-copy-col">
+              <div id="salad-copy-stack" class="overlap-grid"></div>
+              <div id="salad-notes-stack" class="notes-stage"></div>
+
+              <div class="hero-price-row">
+                <div>
+                  <span class="hero-price-label">Current bowl</span>
+                  <span id="salad-hero-price" data-testid="salad-hero-price" class="hero-price-value tabular-nums">$11.50</span>
+                </div>
+                <div class="hero-price-meta">
+                  <div id="salad-prep" class="tabular-nums">5 min prep</div>
+                  <div>Swipe bowl to switch</div>
+                </div>
+              </div>
+
+              <div class="hero-arrows">
+                <button type="button" id="salad-prev-btn" class="circle-arrow-btn" aria-label="Previous salad flavor">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <button type="button" id="salad-next-btn" class="circle-arrow-btn" aria-label="Next salad flavor">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <span class="hero-arrows-hint">Explore next salad</span>
+              </div>
+            </div>
+
+            <!-- Center Anchored Salad Bowl Stage -->
+            <div
+              id="salad-stage-region"
+              class="hero-stage-col"
+              role="region"
+              aria-label="Avocado Citrus bowl preview. Swipe or use arrows to change salad flavor."
+            >
+              <div class="salad-stage-box">
+                <div id="salad-particles-out" class="particles-layer" aria-hidden="true"></div>
+                <div id="salad-particles-in" class="particles-layer" aria-hidden="true"></div>
+                <div id="salad-particles-idle" class="particles-layer" aria-hidden="true"></div>
+                <div id="salad-bowl-stack" class="salad-bowl-box"></div>
+              </div>
+            </div>
+
+            <!-- Right Bowl Builder Panel -->
+            <div class="hero-customizer-col">
+              <aside class="customizer-card salad-builder-card" aria-label="Customize your salad">
+                <div class="customizer-header">
+                  <h2 class="customizer-title">Build Your Bowl</h2>
+                  <button type="button" id="reset-salad-btn" class="reset-btn hidden">Reset</button>
+                </div>
+
+                <div class="customizer-body">
+                  <fieldset>
+                    <legend class="field-label">Bowl Size</legend>
+                    <div id="salad-size-options" class="seg-grid-2"></div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend class="field-label">Dressing</legend>
+                    <div id="salad-dressing-options" class="seg-grid-3"></div>
+                  </fieldset>
+
+                  <fieldset>
+                    <legend class="field-label">Proteins &amp; Crunch</legend>
+                    <div id="salad-addon-options" class="toppings-list"></div>
+                  </fieldset>
+                </div>
+
+                <div class="purchase-bar">
+                  <div>
+                    <div id="salad-panel-price" class="panel-price tabular-nums">$11.50</div>
+                    <div id="salad-panel-calories" class="panel-calories tabular-nums">390 kcal</div>
+                  </div>
+                  <button type="button" id="add-salad-btn" class="add-to-bag-btn salad-add-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="M12 5v14" />
+                    </svg>
+                    <span>Add to Bag</span>
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Centered Bottom Salad Selector Dock -->
+          <div class="container hero-dock">
+            <div id="salad-dock-caption" class="dock-caption tabular-nums">01 / 05 · Avocado Citrus</div>
+
+            <div class="dock-tablist" role="tablist" aria-label="Choose a salad flavor">
+              <button type="button" id="salad-dock-prev-btn" class="dock-arrow-btn" aria-label="Switch to previous salad">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+              </button>
+              <div id="salad-tabs" style="display:flex;align-items:center;gap:inherit;"></div>
+              <button type="button" id="salad-dock-next-btn" class="dock-arrow-btn" aria-label="Switch to next salad">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <a href="#salad-worlds" class="dock-link salad-dock-link">See all five bowls</a>
+          </div>
+        </section>
+
+        <!-- Five Salad Bowls Showcase (Mirrors Flavors Grid) -->
+        <section id="salad-worlds" class="showcase" aria-labelledby="salad-worlds-heading">
+          <div class="container">
+            <div class="showcase-header">
+              <h2 id="salad-worlds-heading" class="showcase-title">
+                Five fresh bowls, tossed to order.
+              </h2>
+              <p class="showcase-sub">
+                Select any bowl to step into its flavor world and customize size, dressing, and toppings.
+              </p>
+            </div>
+            <div id="salads-grid" class="salads-grid"></div>
+          </div>
+        </section>
+
+        <!-- Dual-Row Ingredients Marquee -->
+        <section class="marquee-section" aria-labelledby="ingredients-heading">
+          <div class="container">
+            <h2 id="ingredients-heading" class="marquee-title">
+              Real ingredients, real flavor.
+            </h2>
+          </div>
+          <div id="marquee-rows" class="marquee-rows"></div>
+        </section>
+
+        <!-- Brand Story -->
+        <section id="story" class="story-section" aria-labelledby="story-heading">
+          <div class="container">
+            <div class="story-grid">
+              <div class="seal-wrap">
+                <div class="seal-circle">
+                  <svg viewBox="0 0 120 120" width="100%" height="100%" role="img" aria-label="Pocalo fresh daily seal">
+                    <defs>
+                      <path
+                        id="pocalo-seal-path"
+                        d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
+                      />
+                    </defs>
+                    <circle cx="60" cy="60" r="30" fill="#d9ff3f" fill-opacity="0.14" stroke="#d9ff3f" stroke-width="1.5" />
+                    <path d="M52 46h16l-2 28a4 4 0 0 1-4 3.7h-4a4 4 0 0 1-4-3.7l-2-28z" fill="#d9ff3f" />
+                    <path d="M60 46l4-10h5" fill="none" stroke="#d9ff3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <text fill="#f7f4ec" font-size="8.6" font-weight="700" letter-spacing="2.2" textLength="264">
+                      <textPath href="#pocalo-seal-path" startOffset="0%">
+                        POCALO · FRESHLY BLENDED DAILY ·
+                      </textPath>
+                    </text>
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <h2 id="story-heading" class="story-heading">
+                  We believe a drink should never be ordinary. We start with sun-ripened fruit, ceremonial matcha, and roasted cacao — then blend over crystal ice so every cup feels like a small celebration.
+                </h2>
+              </div>
+            </div>
+
+            <dl id="story-stats" class="stats-grid"></dl>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer id="contact" class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="#menu" class="footer-brand">Pocalo</a>
+              <p class="footer-desc">
+                Small-batch iced lattes, berry parfaits, and tropical smoothies crafted fresh to order every day.
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-heading">Visit Our Bar</h3>
+              <p class="footer-row align-top">
+                <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>248 Mercer Walk, Suite 12, Austin, TX 78701</span>
+              </p>
+              <p class="footer-row align-top">
+                <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Daily, 8:00 AM – 11:00 PM</span>
+              </p>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-heading">Get in Touch</h3>
+              <a href="mailto:hello@pocalodrinks.com" class="footer-row">
+                <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>hello@pocalodrinks.com</span>
+              </a>
+              <a href="tel:+15125550194" class="footer-row">
+                <svg class="footer-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span class="tabular-nums">+1 (512) 555-0194</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© <span id="footer-year">2026</span> Pocalo Drinks. All rights reserved.</p>
+            <div class="footer-links">
+              <a href="#menu">Menu</a>
+              <a href="#flavors">Flavors</a>
+              <a href="#salads">Salads</a>
+              <a href="#story">Story</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Slide-over Shopping Bag Drawer -->
+      <div
+        id="cart-drawer"
+        class="drawer-overlay hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Shopping bag"
+      >
+        <button type="button" id="drawer-backdrop" class="drawer-backdrop" aria-label="Close bag"></button>
+        <div class="drawer-panel">
+          <div class="drawer-header">
+            <div class="drawer-title-wrap">
+              <h2 class="drawer-title">Your Bag</h2>
+              <span id="drawer-cup-count" class="drawer-count tabular-nums">0 items</span>
+            </div>
+            <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close shopping bag">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="drawer-tabs-wrap" class="drawer-tabs-wrap hidden">
+            <div class="drawer-tabs">
+              <button type="button" id="tab-bag-btn" class="drawer-tab-btn active">Bag (0)</button>
+              <button type="button" id="tab-orders-btn" class="drawer-tab-btn">Orders (0)</button>
+            </div>
+          </div>
+
+          <div id="drawer-body" class="drawer-body"></div>
+
+          <form id="checkout-form" class="drawer-footer hidden">
+            <div class="pickup-field">
+              <label for="pickup-name" class="pickup-label">Name for cup pickup</label>
+              <input
+                id="pickup-name"
+                type="text"
+                class="pickup-input"
+                placeholder="e.g. Jordan"
+                aria-invalid="false"
+              />
+              <p id="pickup-error" role="alert" class="pickup-error hidden"></p>
+            </div>
+
+            <div class="totals-list">
+              <div class="totals-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal" class="tabular-nums">$0.00</span>
+              </div>
+              <div class="totals-row">
+                <span>Estimated tax (8%)</span>
+                <span id="cart-tax" class="tabular-nums">$0.00</span>
+              </div>
+              <div class="totals-row grand">
+                <span>Total</span>
+                <span id="cart-total" data-testid="cart-total" class="tabular-nums totals-lime">$0.00</span>
+              </div>
+            </div>
+
+            <button type="submit" id="place-order-btn" class="btn-lime" style="margin-top:1rem;">
+              Place Order · $0.00
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Add-to-Bag Toast -->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite">
+        <span class="toast-check" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        <span id="toast-text"></span>
+        <button type="button" id="toast-view-btn" class="toast-action">View bag</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>
